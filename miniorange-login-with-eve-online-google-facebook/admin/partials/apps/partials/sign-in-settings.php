@@ -21,6 +21,10 @@ function mooauth_client_sign_in_settings_ui() {
 	$mo_oauth_email_verify_value  = $mo_oauth_email_verify_config['mo_oauth_idp_email_verified_value'];
 	$appslist                     = get_option( 'mo_oauth_apps_list', array() );
 	$first_app                    = ! empty( $appslist ) ? reset( $appslist ) : null;
+	$first_app_name               = ! empty( $appslist ) ? (string) key( $appslist ) : '';
+	// Same URL the login widget / shortcode buttons send users to (handled in mooauth_login_validate()).
+	$mo_oauth_sso_link          = '' !== $first_app_name ? site_url( '/?option=oauthredirect&app_name=' . rawurlencode( $first_app_name ) ) : '';
+	$mo_oauth_sso_redirect_link = $mo_oauth_sso_link . '&redirect_to=';
 	?>
 <div class="mo_oauth_card">
 	<div class="mo_oauth_card_header"><h3><?php esc_html_e( 'Login Settings', 'miniorange-login-with-eve-online-google-facebook' ); ?></h3></div>
@@ -44,11 +48,48 @@ function mooauth_client_sign_in_settings_ui() {
 		</li>
 	</ul>
 
+	<h4><?php esc_html_e( 'Option 3: Use SSO Links', 'miniorange-login-with-eve-online-google-facebook' ); ?></h4>
+	<div class="mo_oauth_sso_links">
+	<?php if ( '' !== $mo_oauth_sso_link ) : ?>
+		<p><?php esc_html_e( 'Add the following link to your HTML pages, menus or buttons for users to initiate SSO from the site:', 'miniorange-login-with-eve-online-google-facebook' ); ?></p>
+		<div class="mo_oauth_sso_link_row">
+			<code class="mo_oauth_sso_link_box"><?php echo esc_html( $mo_oauth_sso_link ); ?></code>
+			<button type="button" class="mo_oauth_sso_link_copy" data-mo-copy="<?php echo esc_attr( $mo_oauth_sso_link ); ?>" aria-label="<?php esc_attr_e( 'Copy SSO link', 'miniorange-login-with-eve-online-google-facebook' ); ?>">
+				<i class="fa fa-clipboard" aria-hidden="true"></i>
+				<span class="mo_oauth_sso_link_copied" role="status"><?php esc_html_e( 'Copied!', 'miniorange-login-with-eve-online-google-facebook' ); ?></span>
+			</button>
+		</div>
+
+		<p><b><?php esc_html_e( 'Note:', 'miniorange-login-with-eve-online-google-facebook' ); ?></b> <?php esc_html_e( 'If you want to redirect the user to a page after authentication, use the SSO link as given below:', 'miniorange-login-with-eve-online-google-facebook' ); ?></p>
+		<div class="mo_oauth_sso_link_row">
+			<code class="mo_oauth_sso_link_box"><?php echo esc_html( $mo_oauth_sso_redirect_link ); ?><span class="mo_oauth_sso_link_placeholder">page_url</span></code>
+			<button type="button" class="mo_oauth_sso_link_copy" data-mo-copy="<?php echo esc_attr( $mo_oauth_sso_redirect_link . 'page_url' ); ?>" aria-label="<?php esc_attr_e( 'Copy SSO link with redirect', 'miniorange-login-with-eve-online-google-facebook' ); ?>">
+				<i class="fa fa-clipboard" aria-hidden="true"></i>
+				<span class="mo_oauth_sso_link_copied" role="status"><?php esc_html_e( 'Copied!', 'miniorange-login-with-eve-online-google-facebook' ); ?></span>
+			</button>
+		</div>
+		<p class="mo_oauth_sso_links_hint">
+			<?php
+			printf(
+				/* translators: %s: the "page_url" placeholder in the SSO link. */
+				esc_html__( 'Replace %s with the URL of a page on this site. Links to other domains are ignored and the user is sent to the home page instead.', 'miniorange-login-with-eve-online-google-facebook' ),
+				'<span class="mo_oauth_sso_link_placeholder">page_url</span>'
+			);
+			?>
+		</p>
+	<?php else : ?>
+		<p class="description">
+			<?php esc_html_e( 'Configure an OAuth / OpenID Connect application first to generate the SSO links.', 'miniorange-login-with-eve-online-google-facebook' ); ?>
+			<a href="<?php echo esc_url( admin_url( 'admin.php?page=mo_oauth_settings&tab=config' ) ); ?>"><?php esc_html_e( 'Configure Application', 'miniorange-login-with-eve-online-google-facebook' ); ?></a>
+		</p>
+	<?php endif; ?>
+	</div>
+
 	<?php if ( ! empty( $appslist ) ) : ?>
 	<form id="mo_oauth_woocommerce_login_form" name="mo_oauth_woocommerce_login_form" method="post" action="<?php echo esc_url( admin_url( 'admin.php?page=mo_oauth_settings&tab=signinsettings' ) ); ?>">
 		<?php wp_nonce_field( 'mo_oauth_woocommerce_login_form', 'mo_oauth_woocommerce_login_form_field' ); ?>
 		<input type="hidden" name="option" value="mo_oauth_woocommerce_login_settings" />
-		<h4><?php esc_html_e( 'Option 3: WooCommerce Login', 'miniorange-login-with-eve-online-google-facebook' ); ?></h4>
+		<h4><?php esc_html_e( 'Option 4: WooCommerce Login', 'miniorange-login-with-eve-online-google-facebook' ); ?></h4>
 		<ul>
 			<li>
 				<input type="checkbox" name="mo_oauth_show_on_woocommerce_login_form" class="mo_input_checkbox" id="mo_oauth_woocommerce_checkbox" value="true"

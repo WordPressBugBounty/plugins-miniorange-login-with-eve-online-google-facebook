@@ -817,6 +817,10 @@ class MOOAuth {
 				$username_attr = isset( $_POST['mo_oauth_username_attr'] ) ? stripslashes( sanitize_text_field( wp_unslash( $_POST['mo_oauth_username_attr'] ) ) ) : '';
 				$email_attr    = isset( $_POST['mo_oauth_email_attr'] ) ? stripslashes( sanitize_text_field( wp_unslash( $_POST['mo_oauth_email_attr'] ) ) ) : '';
 				$attr_option   = isset( $_POST['mo_attr_option'] ) ? stripslashes( sanitize_text_field( wp_unslash( $_POST['mo_attr_option'] ) ) ) : '';
+				$identify_by_username = ! empty( $_POST['mo_oauth_identify_by_username'] );
+				$identify_by_email    = ! empty( $_POST['mo_oauth_identify_by_email'] );
+				// At least one must stay selected; none (or both) selected = 'both', the original lookup.
+				$identify_user_by = ( $identify_by_username xor $identify_by_email ) ? ( $identify_by_username ? 'username' : 'email' ) : 'both';
 				if ( empty( $appname ) ) {
 					update_option( 'message', 'You MUST configure an application before you map attributes.' );
 					$this->mo_oauth_show_error_message();
@@ -836,6 +840,7 @@ class MOOAuth {
 					if ( $appname === $key ) {
 						$currentapp['username_attr'] = $username_attr;
 						$currentapp['email_attr']    = $email_attr;
+						$currentapp['identify_user_by'] = $identify_user_by;
 						$appslist[ $key ]            = $currentapp;
 						break;
 					}

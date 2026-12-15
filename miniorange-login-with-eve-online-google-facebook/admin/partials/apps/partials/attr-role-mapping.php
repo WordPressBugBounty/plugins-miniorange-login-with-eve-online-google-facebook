@@ -50,6 +50,22 @@ function mooauth_client_attribite_role_mapping_ui() {
 		<input class="mo_table_textbox" required="" type="hidden" id="mo_oauth_app_name" name="mo_oauth_app_name" value="<?php echo esc_attr( $currentappname ); ?>">
 		<input class="mo_table_textbox" required="" type="hidden" name="mo_oauth_custom_app_name" value="<?php echo esc_attr( $currentappname ); ?>">
 		<table class="mo_settings_table mo_oauth_attribute_map_table mo_oauth_x_attrrolemapping_8">
+			<?php $identify_user_by = mooauth_get_identify_user_by( $currentapp ); ?>
+			<tr id="mo_oauth_identify_user_by_div">
+				<td><div><strong class="mo_strong"><?php esc_html_e( 'Identify Existing User By:', 'miniorange-login-with-eve-online-google-facebook' ); ?></strong></div></td>
+				<td>
+					<label class="mo_oauth_switch mo_oauth_identify_switch">
+						<input type="checkbox" class="mo_oauth_identify_user_by" id="mo_oauth_identify_by_username" name="mo_oauth_identify_by_username" value="1" <?php checked( 'email' !== $identify_user_by ); ?> />
+						<span class="mo_oauth_slider round"></span>
+					</label><strong class="mo_oauth_identify_label"><?php esc_html_e( 'Username', 'miniorange-login-with-eve-online-google-facebook' ); ?></strong>
+					<label class="mo_oauth_switch mo_oauth_identify_switch">
+						<input type="checkbox" class="mo_oauth_identify_user_by" id="mo_oauth_identify_by_email" name="mo_oauth_identify_by_email" value="1" <?php checked( 'username' !== $identify_user_by ); ?> />
+						<span class="mo_oauth_slider round"></span>
+					</label><strong><?php esc_html_e( 'Email', 'miniorange-login-with-eve-online-google-facebook' ); ?></strong>
+					<p class="mo_oauth_identify_note"><?php esc_html_e( 'Note: Select how an existing WordPress user should be identified during Single Sign-On. At least one option must remain selected. If both are selected, the user is first searched by Username, then by Email.', 'miniorange-login-with-eve-online-google-facebook' ); ?></p>
+				</td>
+				<td></td>
+			</tr>
 			<tr id="mo_oauth_email_attr_div">
 				<td>
 					<div><strong class="mo_strong"><?php esc_html_e( 'Username', 'miniorange-login-with-eve-online-google-facebook' ); ?> <span class="mo_oauth_x_demo_3">*</span>: </strong></div>

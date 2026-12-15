@@ -1360,3 +1360,124 @@
 	line-height: 1.4;
 	font-weight: 600;
 }
+
+/* attr-role-mapping.php: "Identify Existing User By" switches.
+   Double class beats mo-oauth-initial.css, which floats .mo_oauth_switch right. */
+.mo_oauth_switch.mo_oauth_identify_switch {
+	float: none;
+	top: 0;
+	margin: 0 8px 0 0;
+	vertical-align: middle;
+}
+
+.mo_oauth_identify_label {
+	margin-right: 24px;
+	vertical-align: middle;
+}
+
+.mo_oauth_identify_note {
+	font-size: 12px;
+	margin: 6px 0 0;
+}
+
+/* Login Settings > Option 3: SSO Links (copyable SSO-initiation URLs) */
+.mo_oauth_sso_links {
+	margin: 0 0 8px 18px;
+}
+
+.mo_oauth_sso_links p {
+	margin: 0 0 10px;
+}
+
+.mo_oauth_sso_link_row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 18px;
+}
+
+.mo_oauth_sso_link_box {
+	display: inline-block;
+	max-width: calc( 100% - 52px );
+	box-sizing: border-box;
+	padding: 10px 14px;
+	background: #f0f6fc;
+	border: 1px solid #c5d9ed;
+	border-left: 3px solid #2271b1;
+	border-radius: 4px;
+	color: #1d2327;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.5;
+	word-break: break-all;
+}
+
+.mo_oauth_sso_link_placeholder {
+	color: #d63638;
+	font-weight: 600;
+}
+
+.mo_oauth_sso_link_copy {
+	position: relative;
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	padding: 0;
+	background: #fff;
+	border: 1px solid #dde1e7;
+	border-radius: 50%;
+	box-shadow: 0 1px 3px rgba( 0, 0, 0, .06 );
+	color: #50575e;
+	font-size: 16px;
+	cursor: pointer;
+	transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.mo_oauth_sso_link_copy:hover,
+.mo_oauth_sso_link_copy:focus {
+	background: #f0f6fc;
+	border-color: #2271b1;
+	color: #2271b1;
+	outline: none;
+}
+
+.mo_oauth_sso_link_copy:focus-visible {
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2271b1;
+}
+
+.mo_oauth_sso_link_copy.is_copied {
+	background: #edfaef;
+	border-color: #00a32a;
+	color: #00a32a;
+}
+
+.mo_oauth_sso_link_copied {
+	position: absolute;
+	bottom: calc( 100% + 6px );
+	left: 50%;
+	transform: translateX( -50% );
+	padding: 3px 8px;
+	background: #1d2327;
+	border-radius: 3px;
+	color: #fff;
+	font-family: Nunito, sans-serif;
+	font-size: 11px;
+	white-space: nowrap;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity .15s ease;
+}
+
+.mo_oauth_sso_link_copy.is_copied .mo_oauth_sso_link_copied {
+	opacity: 1;
+	visibility: visible;
+}
+
+.mo_oauth_sso_links_hint {
+	color: #50575e;
+}

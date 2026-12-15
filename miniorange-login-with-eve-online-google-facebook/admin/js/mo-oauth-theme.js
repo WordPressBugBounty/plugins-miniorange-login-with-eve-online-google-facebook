@@ -236,6 +236,39 @@ jQuery( function ( $ ) {
 		$emailVerifiedCheckbox.on( 'change', toggleEmailVerifiedRows );
 	}
 
+	// apps/partials/sign-in-settings.php: copy an SSO link to the clipboard.
+	// navigator.clipboard needs a secure context (HTTPS / localhost), so fall back
+	// to a temporary textarea + execCommand on plain-HTTP admin URLs.
+	$( '.mo_oauth_sso_link_copy' ).on( 'click', function () {
+		var $btn = $( this );
+		var text = String( $btn.data( 'mo-copy' ) || '' );
+		if ( ! text ) {
+			return;
+		}
+		var showCopied = function () {
+			$btn.addClass( 'is_copied' ).find( '.fa' ).removeClass( 'fa-clipboard' ).addClass( 'fa-check' );
+			clearTimeout( $btn.data( 'mo-copy-timer' ) );
+			$btn.data( 'mo-copy-timer', setTimeout( function () {
+				$btn.removeClass( 'is_copied' ).find( '.fa' ).removeClass( 'fa-check' ).addClass( 'fa-clipboard' );
+			}, 2000 ) );
+		};
+		var fallbackCopy = function () {
+			var $tmp = $( '<textarea readonly></textarea>' ).val( text ).css( { position: 'fixed', top: 0, left: '-9999px' } ).appendTo( 'body' );
+			$tmp[ 0 ].select();
+			try {
+				if ( document.execCommand( 'copy' ) ) {
+					showCopied();
+				}
+			} catch ( e ) {}
+			$tmp.remove();
+		};
+		if ( navigator.clipboard && window.isSecureContext ) {
+			navigator.clipboard.writeText( text ).then( showCopied, fallbackCopy );
+		} else {
+			fallbackCopy();
+		}
+	} );
+
 	// notice/class-mo-oauth-admin-notice.php: dismiss the admin notice via AJAX.
 	$( '#mo_oauth_client_disable_admin_notice' ).on( 'click', function () {
 		$.ajax( {
@@ -324,5 +357,16 @@ jQuery( function ( $ ) {
 			}
 		};
 		return false;
+	} );
+} );
+
+// attr-role-mapping.php: "Identify Existing User By" - at least one switch must stay ON.
+jQuery( function ( $ ) {
+	'use strict';
+	$( '.mo_oauth_identify_user_by' ).on( 'change', function () {
+		if ( 0 === $( '.mo_oauth_identify_user_by:checked' ).length ) {
+			this.checked = true;
+			alert( 'At least one option must remain selected.' );
+		}
 	} );
 } );

@@ -110,6 +110,68 @@ function mooauth_verify_idp_email( $resource_owner, $currentapp ) {
 }
 
 /**
+ * Read the "Identify Existing User By" setting of an app.
+ * Anything other than 'username' or 'email' (including apps saved before this
+ * setting existed) means 'both', which is the original lookup order.
+ *
+ * @param array|false $currentapp Configured app the login came through.
+ * @return string 'both', 'username' or 'email'.
+ */
+function mooauth_get_identify_user_by( $currentapp ) {
+	if ( is_array( $currentapp ) && isset( $currentapp['identify_user_by'] ) && in_array( $currentapp['identify_user_by'], array( 'username', 'email' ), true ) ) {
+		return $currentapp['identify_user_by'];
+	}
+	return 'both';
+}
+
+/**
+ * Find the existing WordPress user for an SSO login, using only the
+ * identifier(s) the admin selected. In 'email' mode a matching username alone
+ * can never select an account.
+ *
+ * @param string $username         Username asserted by the IdP.
+ * @param string $email            Email asserted by the IdP.
+ * @param string $email_attr       Mapped email attribute name.
+ * @param string $identify_user_by 'both', 'username' or 'email'.
+ * @return WP_User|false
+ */
+function mooauth_find_existing_user( $username, $email, $email_attr, $identify_user_by ) {
+	MOOAuth_Debug::mo_oauth_log( 'Identify Existing User By => ' . $identify_user_by );
+
+	if ( 'email' === $identify_user_by ) {
+		if ( '' === trim( (string) $email ) ) {
+			mooauth_deny_sso_login( 'Email not received. Existing users are identified by Email; check your Attribute Mapping configuration.' );
+		}
+		return get_user_by( 'email', $email );
+	}
+
+	$user = get_user_by( 'login', $username );
+	if ( ! $user && 'both' === $identify_user_by && ! empty( $email_attr ) ) {
+		$user = get_user_by( 'email', $email );
+	}
+	return $user;
+}
+
+/**
+ * Before creating a new user, refuse when the identifier that was NOT used for
+ * matching already belongs to another account, so SSO never creates a
+ * duplicate of it or links to it.
+ *
+ * @param string $username         Username asserted by the IdP.
+ * @param string $email            Email asserted by the IdP.
+ * @param string $identify_user_by 'both', 'username' or 'email'.
+ * @return void
+ */
+function mooauth_check_new_user_conflicts( $username, $email, $identify_user_by ) {
+	if ( 'username' === $identify_user_by && '' !== trim( (string) $email ) && email_exists( $email ) ) {
+		mooauth_deny_sso_login( 'Login denied: the email is already used by another account with a different username.' );
+	}
+	if ( 'email' === $identify_user_by && username_exists( $username ) ) {
+		mooauth_deny_sso_login( 'Login denied: the username is already used by another account with a different email.' );
+	}
+}
+
+/**
  * [Add Widget Functionality]
  */
 class MOOAuth_Widget extends WP_Widget {
@@ -795,10 +857,8 @@ function mooauth_login_validate() {
 			MOOAuth_Debug::mo_oauth_log( 'email received.=>' . $email );
 		}
 
-		$user = get_user_by( 'login', $username );
-		if ( ! $user && ! empty( $email_attr ) ) {
-			$user = get_user_by( 'email', $email );
-		}
+		$identify_user_by = mooauth_get_identify_user_by( $currentapp );
+		$user             = mooauth_find_existing_user( $username, $email, $email_attr, $identify_user_by );
 
 		if ( $user ) {
 			$user_id = $user->ID;
@@ -827,8 +887,9 @@ function mooauth_login_validate() {
 			}
 			mooauth_verify_idp_email( $resource_owner, $currentapp );
 		} else {
+			mooauth_check_new_user_conflicts( $username, $email, $identify_user_by );
 			if ( mooauth_migrate_customers() ) {
-				$user = mooauth_looped_user( $username );
+				$user = mooauth_looped_user( $username, $email );
 			} else {
 				$user = mooauth_handle_user_registration( $username, $email );
 			}
@@ -1061,10 +1122,8 @@ function mooauth_login_validate() {
 					$email = mooauth_client_getnestedattribute( $resource_owner, $email_attr );
 					MOOAuth_Debug::mo_oauth_log( 'Email received.=>' . $email );
 				}
-				$user = get_user_by( 'login', $username );
-				if ( ! $user && ! empty( $email_attr ) ) {
-					$user = get_user_by( 'email', $email );
-				}
+				$identify_user_by = mooauth_get_identify_user_by( $currentapp );
+				$user             = mooauth_find_existing_user( $username, $email, $email_attr, $identify_user_by );
 
 				if ( $user ) {
 					$user_id = $user->ID;
@@ -1094,8 +1153,9 @@ function mooauth_login_validate() {
 					}
 					mooauth_verify_idp_email( $resource_owner, $currentapp );
 				} else {
+					mooauth_check_new_user_conflicts( $username, $email, $identify_user_by );
 					if ( mooauth_migrate_customers() ) {
-						$user = mooauth_looped_user( $username );
+						$user = mooauth_looped_user( $username, $email );
 					} else {
 						$user = mooauth_handle_user_registration( $username, $email );
 					}
@@ -1180,9 +1240,10 @@ function mooauth_handle_user_registration( $username, $email = null ) {
  * Handler User registration.
  *
  * @param mixed $temp_var temp var.
+ * @param mixed $email    email for the current user.
  */
-function mooauth_looped_user( $temp_var ) {
-	return mooauth_looped_redirect( $temp_var );
+function mooauth_looped_user( $temp_var, $email = null ) {
+	return mooauth_looped_redirect( $temp_var, $email );
 }
 
 /**
@@ -1271,10 +1332,11 @@ function mooauth_client_getnestedattribute( $resource, $key ) {
 /**
  * Handle user registration.
  *
- * @param mixed $ejhi temp var.
+ * @param mixed $ejhi  temp var.
+ * @param mixed $email email for the current user.
  */
-function mooauth_looped_redirect( $ejhi ) {
-	$user = mooauth_handle_user_registration( $ejhi );
+function mooauth_looped_redirect( $ejhi, $email = null ) {
+	$user = mooauth_handle_user_registration( $ejhi, $email );
 	return $user;
 }
 

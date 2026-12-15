@@ -2,18 +2,18 @@
 Contributors: cyberlord92
 Tags: SSO, OAuth 2.0, login, Single Sign-On, OpenID
 Requires at least: 5.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 7.1.5
+Stable tag: 7.1.6
 License: Expat
 License URI: https://plugins.miniorange.com/mit-license
 
-WordPress OAuth SSO (Single Sign On) with Azure, Okta, Cognito, Keycloak, OAuth & OpenID Providers. Free Unlimited SSO Authentication [24/7 Support]
+WordPress OAuth SSO (Single Sign On) with Azure, Okta, Google, Keycloak, OAuth & OpenID Providers. Free Unlimited SSO Authentication [24/7 Support]
 
 
 == Description ==
 
-**WordPress Single Sign-On** (WordPress SSO) with our **[OAuth & OpenID Connect plugin](https://plugins.miniorange.com/wordpress-sso?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_1)** allows unlimited login/SSO (Single Sign On) with your **[Azure AD](https://plugins.miniorange.com/azure-ad-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_2)**, **[Azure B2C](https://plugins.miniorange.com/azure-b2c-ad-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_3)**, **[G Suite / Google Apps / Google Workspace](https://plugins.miniorange.com/google-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_4)**, **[ClassLink](https://plugins.miniorange.com/classlink-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_12)**, **[Clever](https://plugins.miniorange.com/clever-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_11)**, **[Office 365](https://plugins.miniorange.com/office-365-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_5)**, **[AWS Cognito](https://plugins.miniorange.com/aws-cognito-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_6)**, **[Discord](https://plugins.miniorange.com/discord-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_7)**, **[PingFederate](https://plugins.miniorange.com/ping-federate-single-sign-on-wordpress-sso-oauth-openid-connect)**, **[Salesforce](https://plugins.miniorange.com/salesforce-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_10)**, **[Keycloak](https://plugins.miniorange.com/keycloak-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_9)**, **[Okta](https://plugins.miniorange.com/okta-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_8)**, **[Identity Server](https://plugins.miniorange.com/identityserver4-single-sign-on-wordpress-sso-oauth-openid-connect)**, **[Invision Community](https://plugins.miniorange.com/invision-community-single-sign-on-wordpress-sso-oauth-openid-connect)** or other custom OAuth 2.0 and OpenID Connect providers.WordPress Oauth SSO plugin supports Single Sign On (SSO) with many OAuth 2.0, OAuth 2.1, OAuth 1.0 & OpenID Connect (OIDC) 1.0 providers.
+**WordPress Single Sign-On** (WordPress SSO) with our **[OAuth & OpenID Connect plugin](https://plugins.miniorange.com/wordpress-sso?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_1)** allows unlimited login/SSO (Single Sign On) with your **[Azure SSO /Entra ID](https://plugins.miniorange.com/azure-ad-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_2)**, **[Azure B2C SSO ](https://plugins.miniorange.com/azure-b2c-ad-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_3)**, **[G Suite / Google SSO/ Google Workspace](https://plugins.miniorange.com/google-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_4)**, **[ClassLink](https://plugins.miniorange.com/classlink-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_12)**, **[Clever](https://plugins.miniorange.com/clever-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_11)**, **[Office 365](https://plugins.miniorange.com/office-365-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_5)**, **[AWS Cognito](https://plugins.miniorange.com/aws-cognito-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_6)**, **[Discord](https://plugins.miniorange.com/discord-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_7)**, **[PingFederate](https://plugins.miniorange.com/ping-federate-single-sign-on-wordpress-sso-oauth-openid-connect)**, **[Salesforce](https://plugins.miniorange.com/salesforce-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_10)**, **[Keycloak](https://plugins.miniorange.com/keycloak-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_9)**, **[Okta](https://plugins.miniorange.com/okta-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_8)**, **[Identity Server](https://plugins.miniorange.com/identityserver4-single-sign-on-wordpress-sso-oauth-openid-connect)**, **[Invision Community](https://plugins.miniorange.com/invision-community-single-sign-on-wordpress-sso-oauth-openid-connect)** or other custom OAuth 2.0 and OpenID Connect providers.WordPress Oauth SSO plugin supports Single Sign On (SSO) with many OAuth 2.0, OAuth 2.1, OAuth 1.0 & OpenID Connect (OIDC) 1.0 providers.
 
 The WordPress OAuth plugin also offers AI-assisted plugin configuration, troubleshooting, and LLM-readable error logs to quickly resolve OAuth SSO login issues.
 
@@ -24,7 +24,7 @@ An unlimited number of users can perform Single Sign-On with OAuth/OIDC supporte
 
 = FREE VERSION FEATURES FOR FOR WORDPRESS OAUTH PLUGIN =
 
-*	WordPress Single Sign-On OAuth & OpenID Connect Login supports unlimited SSO with any 3rd party OAuth & OpenID Connect server or custom OAuth & OpenID Connect server like AWS Cognito, Azure AD (Entra ID), Azure AD B2C, Office 365, Google Apps, etc.
+*	WordPress Single Sign-On OAuth & OpenID Connect Login supports unlimited SSO with any 3rd party OAuth & OpenID Connect server or custom OAuth & OpenID Connect server like AWS Cognito, Azure AD (Entra ID), Azure AD B2C, Office 365, Google Apps SSO, etc.
 *	**WordPress Single Sign-On  Grant Support** - Standard OAuth2 Grant: Authorization Code
 *	**Auto Create Users ( User Provisioning )** : After Single Sign On, a new user automatically gets created in WordPress
 *	**Account Linking** : After SSO, if the user already exists in WordPress, then their profile gets updated. Else, a new WordPress User is created.
@@ -69,7 +69,8 @@ The following providers support WordPress OAuth 2.0 and OpenID Connect SSO for W
 *	[Google Classroom SSO | Login with Google Classroom](https://plugins.miniorange.com/google-classroom-single-sign-on-sso)
 *	[Salesforce SSO | Login with Salesforce](https://plugins.miniorange.com/salesforce-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_10)
 *	[Criipto SSO | Login with Criipto](https://plugins.miniorange.com/wordpress-oauth-openid-connect-single-sign-on-sso-using-criipto?utm_source=Readme&utm_medium=Readme&utm_campaign=Readme&utm_id=wpor_15)
-*	[G Suite / Google Apps SSO | Login with Google](https://plugins.miniorange.com/google-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_4)
+*	[G Suite / Google SSO | Login with Google | Google Apps SSO
+](https://plugins.miniorange.com/google-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_4)
 *	[Ping Federate SSO ( Ping / Ping Identity ) | Login with Ping Federate](https://plugins.miniorange.com/ping-federate-single-sign-on-wordpress-sso-oauth-openid-connect)
 *	[IdentityServer4 SSO | Login with IdentityServer4](https://plugins.miniorange.com/identityserver4-single-sign-on-wordpress-sso-oauth-openid-connect)
 *	[WordPress IdentityServer3 SSO | Login with IdentityServer3](https://plugins.miniorange.com/identityserver3-single-sign-on-wordpress-sso-oauth-openid-connect)
@@ -111,7 +112,7 @@ The following providers support WordPress OAuth 2.0 and OpenID Connect SSO for W
 
 
 = OTHER WORDPRESS OAUTH AND OPENID CONNECT (OIDC) PROVIDERS WE SUPPORT FOR WORDPRESS SINGLE SIGN-ON (SSO) =
-*	Other OAuth 2.0 and OpenID Connect ( OIDC ) 1.0 servers WordPress Single Sign-On ( SSO ) plugin support includes Office 365, AWS Cognito, Microsoft Dynamic CRM 365, Auth0, Google Workspace, Egnyte, Autodesk, Zendesk, Foursquare, Harvest, Mailchimp, Bitrix24, Spotify, Vkontakte, Huddle, Reddit, Strava, Ustream, Yammer, RunKeeper, Instagram, SoundCloud, Pocket, PayPal, Pinterest, Vimeo, Nest, Heroku, DropBox, Buffer, Box, Hubic, Deezer, DeviantArt, Delicious, Dailymotion, Bitly, Mondo, Netatmo, Amazon, FitBit, Clever, Sqaure Connect, Windows, Microsoft Live, Dash 10, Github, Invision Community, Blizzard, authlete, Keycloak, Procore, Eve Online, Laravel Passport, Nextcloud, Renren, Soundcloud, OpenAM / Forgerock, IdentityServer, ORCID, Diaspora, Timezynk, Idaptive CyberArk, Duo Security, Rippling, Crowd, Janrain, Numina Solutions, Ubuntu Single Sign-On, Apple, Ipsilon, Zoho, Stripe, Itthinx, Fellowshipone, Miro, Naver, Clever, Coil, Parallel Markets, VATSIM, Liferay, Fatsecret, Intuit, iMIS, ORY Hydra, FusionAuth, Kakao, ID.me, MoxiWorks, HR Answerlink / Support center, ClassLink, Google Classroom, MemberClicks, BankID, CSI, Splitwise, Infusionsoft, Hubspot, Join It, MyAcademicID, MemberConnex, Novi, Coassemble, Servicenow, IBM APP ID, Nimble AMS, iSpring LMS, Neon CRM, EPIC, IPB forum, Wiziq, Sprinklr, Elvanto, ABSORB LMS, Wechat, Weibo, Shibboleth, Centrify, FranceConnect, Church Online, Bigcommerce, Sewobe, PracticePanther, SubscribeStar, Eventbrite, Medi-Access, Lichess, CILogon, Servicem8, Gigya, PhantAuth, XING, Simplecast, SURF, MediaWiki, UNA, NetSuite, Oracle IDCS, Globus, Square, SimpleSAMLphp, Basecamp, HP, SHELL, Otoy, Steam, Webflow, Simplepass, Feide, SingPass, Asmodee, SwissID, Miro, Alkami, Switch, Citrix, Schoology, iGov, LearnWorlds, France Connect, DID, Blackboard, UAEPass, Polar, CodeB, Vincere CRM, F5, TicketMaster, BizLibrary, Skolon, Rapattoni, PowerSchool, Minecraft, NETS, Joomla, Drupal, ASP.NET, CA Siteminder, Outseta, XUMM, ID Austria, Ubisecure, Gravitee.io, SheepCRM, Wahoo, WeatherFlow Tempest, OneWelcome / iWelcome, Xbox, Trovo, Cornerstone, Criipto, bare.id, Discourse, Authentik, Sailpoint, Coil, Asset Bank, GrowthZone, Vipps, Authorizer, Deviant Art, Miracl, Teamsnap, Authelia, Django, IDsampa, Cvent, SERMO, Pixelfed, Finys, Login.gov, Fastcase, Acuity, ARPA, Zitadel, Yeti, myID.be, memberful,Open edX / eduNEXT, Teachable, Mindbody etc. This comprehensive SSO support facilitates seamless integration and secure authentication across a wide range of platforms.
+*	Other OAuth 2.0 and OpenID Connect ( OIDC ) 1.0 servers WordPress Single Sign-On ( SSO ) plugin support includes Office 365, AWS Cognito, Microsoft Dynamic CRM 365, Auth0, Google SSO, Egnyte, Autodesk, Zendesk, Foursquare, Harvest, Mailchimp, Bitrix24, Spotify, Vkontakte, Huddle, Reddit, Strava, Ustream, Yammer, RunKeeper, Instagram, SoundCloud, Pocket, PayPal, Pinterest, Vimeo, Nest, Heroku, DropBox, Buffer, Box, Hubic, Deezer, DeviantArt, Delicious, Dailymotion, Bitly, Mondo, Netatmo, Amazon, FitBit, Clever, Sqaure Connect, Windows, Microsoft Live, Dash 10, Github, Invision Community, Blizzard, authlete, Keycloak, Procore, Eve Online, Laravel Passport, Nextcloud, Renren, Soundcloud, OpenAM / Forgerock, IdentityServer, ORCID, Diaspora, Timezynk, Idaptive CyberArk, Duo Security, Rippling, Crowd, Janrain, Numina Solutions, Ubuntu Single Sign-On, Apple, Ipsilon, Zoho, Stripe, Itthinx, Fellowshipone, Miro, Naver, Clever, Coil, Parallel Markets, VATSIM, Liferay, Fatsecret, Intuit, iMIS, ORY Hydra, FusionAuth, Kakao, ID.me, MoxiWorks, HR Answerlink / Support center, ClassLink, Google Classroom, MemberClicks, BankID, CSI, Splitwise, Infusionsoft, Hubspot, Join It, MyAcademicID, MemberConnex, Novi, Coassemble, Servicenow, IBM APP ID, Nimble AMS, iSpring LMS, Neon CRM, EPIC, IPB forum, Wiziq, Sprinklr, Elvanto, ABSORB LMS, Wechat, Weibo, Shibboleth, Centrify, FranceConnect, Church Online, Bigcommerce, Sewobe, PracticePanther, SubscribeStar, Eventbrite, Medi-Access, Lichess, CILogon, Servicem8, Gigya, PhantAuth, XING, Simplecast, SURF, MediaWiki, UNA, NetSuite, Oracle IDCS, Globus, Square, SimpleSAMLphp, Basecamp, HP, SHELL, Otoy, Steam, Webflow, Simplepass, Feide, SingPass, Asmodee, SwissID, Miro, Alkami, Switch, Citrix, Schoology, iGov, LearnWorlds, France Connect, DID, Blackboard, UAEPass, Polar, CodeB, Vincere CRM, F5, TicketMaster, BizLibrary, Skolon, Rapattoni, PowerSchool, Minecraft, NETS, Joomla, Drupal, ASP.NET, CA Siteminder, Outseta, XUMM, ID Austria, Ubisecure, Gravitee.io, SheepCRM, Wahoo, WeatherFlow Tempest, OneWelcome / iWelcome, Xbox, Trovo, Cornerstone, Criipto, bare.id, Discourse, Authentik, Sailpoint, Coil, Asset Bank, GrowthZone, Vipps, Authorizer, Deviant Art, Miracl, Teamsnap, Authelia, Django, IDsampa, Cvent, SERMO, Pixelfed, Finys, Login.gov, Fastcase, Acuity, ARPA, Zitadel, Yeti, myID.be, memberful,Open edX / eduNEXT, Teachable, Mindbody etc. This comprehensive SSO support facilitates seamless integration and secure authentication across a wide range of platforms.
 
  
 = WordPress Single Sign-On ( Login to WordPress ) =
@@ -152,11 +153,20 @@ This WordPress Single Sign-On plugin enables Discord login into WordPress. It su
 **Keycloak SSO**
 The WordPress Single Sign-On (OAuth / OpenID Connect SSO) plugin works with Keycloak to enable SSO on your WordPress site. It also lets WordPress use Keycloak access tokens to call external services. In addition, the plugin supports role-based access control (RBAC), so you can map Keycloak roles to WordPress roles and capabilities.
 
-**Ping Federate SSO**
-WordPress OAuth Single sign-on plugin enables Login to WordPress using PingFederate. It supports Single Sign-On  with authorized access to Ping REST APIs via access tokens or bearer tokens, ensuring seamless SSO integration and secure interactions with PingFederate.
+**Google SSO / Google Apps SSO**
+
+The WordPress OAuth Single Sign-On plugin enables **[Google SSO](https://plugins.miniorange.com/google-single-sign-on-wordpress-sso-oauth-openid-connect?utm_source=wordpress_readme&utm_medium=marketplace&utm_campaign=readme_traffic&utm_id=wpor_4)** (Login with Google) for WordPress. Users from Google Workspace (formerly G Suite / Google Apps) or with Gmail accounts can sign in using their existing Google credentials over OAuth 2.0 / OpenID Connect. After login, the plugin automatically creates or links the WordPress user and maps Google profile attributes such as email, username, first name and last name. Premium plans also support role mapping, email-domain restriction, protecting the whole site behind Google login, and adding a Google login button to the WordPress or WooCommerce login page.
+
 
 **Clever SSO**
 OAuth Single sign-on plugin supports WordPress Login with Clever for users (teachers, students, admins) and integrates with LearnDash to sync lessons and assignments. It also provides SSO with other IDPs like ClassLink, Google Classroom, and Canvas, as well as any Identity Provider (SAML, OAuth, OpenID Connect, Active Directory, databases) via miniOrange IDP.
+
+
+### Try Our New WordPress MCP Server Plugin
+
+Connect your WordPress site with AI agents like ChatGPT, Claude, Cursor, and other MCP-compatible clients.
+
+[Explore WordPress MCP Server](https://wordpress.org/plugins/miniorange-secure-mcp-server/)
 
 == Installation ==
 **Download the WordPress OAuth Plugin in 3 Easy Steps**
@@ -449,7 +459,6 @@ AI when enabled, the plugin logs OAuth errors in a structured format that can be
 Please email us for more information on this SSO solution at <a href="mailto:info@xecurify.com" target="_blank">info@xecurify.com</a> or <a href="http://miniorange.com/contact" target="_blank">Contact us</a>. You can also submit your query from plugin's configuration page<a href="https://patchstack.com/database/vdp/847ee830-f4e9-4837-928e-9f27d562f23e" target="_blank">.</a>
 
 
-
 == Screenshots ==
 
 1. List of Apps
@@ -461,6 +470,10 @@ Please email us for more information on this SSO solution at <a href="mailto:inf
 7. WordPress Dashboard Login / SSO |  WordPress OAuth
 
 == Changelog ==
+
+= 7.1.6 = 
+* Added Account Matcher feature
+* Compatibility with WordPress 7.2
 
 = 7.1.5 =
 * Fix: Resolved an XSS vulnerability in the display name.
@@ -485,7 +498,7 @@ Please email us for more information on this SSO solution at <a href="mailto:inf
 * Added validation for app access
 
 = 7.0.1 =
-* Security fix 
+* Security fix in sso plugin
 
 = 7.0.0 =
 * UI changes and security fixes in the WordPress OAuth plugin
@@ -559,7 +572,7 @@ Please email us for more information on this SSO solution at <a href="mailto:inf
 * Removed BMCF sale banner in the WordPress OAuth plugin
 
 = 6.26.4 =
-* Security fixes.
+* Security fixes in the WordPress OAuth plugin
 
 = 6.26.3 =
 * Added BMCF sale banner
@@ -640,19 +653,19 @@ Please email us for more information on this SSO solution at <a href="mailto:inf
 * Deactivation Feedback form improvements
 
 = 6.24.2 =
-* CSRF Vulnerability fix
+* CSRF Vulnerability fix in the WordPress OpenId plugin
 
 = 6.24.1 =
 * Some readme changes in the WordPress OAuth plugin
 
 = 6.24.0 =
 * Many UI changes in the WordPress OAuth plugin
-* Security fixes
+* Security fixes in the WordPress OAuth plugin
 * Provider specific usecase listings
 * Zendesk, Zoho, LinkedIn app changes
 
 = 6.23.7 =
-* Added some JS bug fixes
+* Added some JS bug fixes in the WordPress OpenId plugin
 * Some UI improvements in the WordPress OAuth plugin
 
 = 6.23.6 =
@@ -691,7 +704,7 @@ Please email us for more information on this SSO solution at <a href="mailto:inf
 
 = 6.22.4 =
 * Added WP 6.0 Compatibility
-* Minor UI fixes
+* Minor UI fixes in the WordPress OpenId plugin
 
 = 6.22.3 =
 * Added fix for Keycloak 17+ versions
@@ -707,7 +720,6 @@ Please email us for more information on this SSO solution at <a href="mailto:inf
 
 = 6.22.1 =
 * Fixed minor UI issue  in the WordPress OAuth plugin
-
 
 = 6.22.0 =
 * Added header body check in flow driven
@@ -736,7 +748,6 @@ Please email us for more information on this SSO solution at <a href="mailto:inf
 * Flow driven UI fixes in the WordPress OAuth plugin
 * End of Year Sale  in the WordPress OAuth plugin
 
-
 = 6.21.3 =
 * Added fix for Support request form
 * UI changes regarding Black friday sale
@@ -744,10 +755,8 @@ Please email us for more information on this SSO solution at <a href="mailto:inf
 = 6.21.2 =
 * Minor UI change  in the WordPress OAuth plugin
 
-
 = 6.21.1 =
 * Minor UI change  in the WordPress OAuth plugin
-
 
 = 6.21.0 =
 * Added flow driven UI
@@ -756,7 +765,6 @@ Please email us for more information on this SSO solution at <a href="mailto:inf
 
 = 6.20.4 =
 * Minor changes in readme  in the WordPress OAuth plugin
-
 
 = 6.20.3 =
 * Security related fix  in the WordPress OAuth plugin
@@ -769,13 +777,11 @@ Please email us for more information on this SSO solution at <a href="mailto:inf
 * Licensing plan UI change
 * Readme changes  in the WordPress OAuth plugin
 
-
 = 6.20.1 =
 * Added WP 5.8 Compatibility
 * Added support for OAuth 1.0
 * UI Changes & fixes in the WordPress OAuth plugin
 * Readme changes  in the WordPress OAuth plugin
-
 
 = 6.20.0 =
 * UI Changes & fixes  in the WordPress OAuth plugin
@@ -811,7 +817,8 @@ Please email us for more information on this SSO solution at <a href="mailto:inf
 * UI updates.
 
 = 6.19.1 =
-* Minor bug fixes
+* Minor bug fixes in the WordPress OpenId plugin
+
 
 = 6.19.0 =
 * Added Debug log feature
@@ -820,12 +827,13 @@ Please email us for more information on this SSO solution at <a href="mailto:inf
 * Added WP 5.6 Compatibility
 
 = 6.18.1 =
-* Minor UI changes
+* Minor UI changes in the WordPress OpenId plugin
+
 
 = 6.18.0 =
 * Added Twitter support Application
 * Added Freja eID Application for WordPress SSO
-* UI updates
+* UI updates in the WordPress OpenId plugin
 
 = 6.17.3 =
 * Clever & Ping configuration fixes
@@ -1135,6 +1143,10 @@ Please email us for more information on this SSO solution at <a href="mailto:inf
 * First version with supported applications as EVE Online and Google.
 
 == Upgrade Notice ==
+
+= 7.1.6 = 
+* Added Account Matcher feature
+* Compatibility with WordPress 7.2
 
 = 7.1.5 =
 * Fix: Resolved an XSS vulnerability in the display name.
@@ -1778,7 +1790,6 @@ Please email us for more information on this SSO solution at <a href="mailto:inf
 = 1.3 =
 * Bug fixes  in the WordPress OAuth plugin
 
-
 = 1.2 =
 * Bug fixes  in the WordPress OAuth plugin
 
@@ -1803,6 +1814,7 @@ Please email us for more information on this SSO solution at <a href="mailto:inf
 
 = 1.0 =
 * First version with supported applications as EVE Online and Google.
+
 
 
 
