@@ -290,6 +290,15 @@ class MO_OAuth_Wizard_Ajax {
 		}
 
 		update_option( 'mo_oc_valid_discovery_ep', true );
+
+		// Re-running the wizard for the same app/provider must not silently drop the
+		// admin's "Allow login when the IdP does not send this claim" choice.
+		$old_appslist = get_option( 'mo_oauth_apps_list' );
+		$old_app      = is_array( $old_appslist ) && isset( $old_appslist[ $app['mo_oauth_app_name'] ] ) ? $old_appslist[ $app['mo_oauth_app_name'] ] : null;
+		if ( mooauth_app_trusts_email_without_claim( $old_app ) && isset( $old_app['appId'] ) && $old_app['appId'] === $newapp['appId'] ) {
+			$newapp['trust_idp_email_without_claim'] = 'true';
+		}
+
 		$appslist                              = array();
 		$appslist[ $app['mo_oauth_app_name'] ] = $newapp;
 		update_option( 'mo_oauth_apps_list', $appslist );

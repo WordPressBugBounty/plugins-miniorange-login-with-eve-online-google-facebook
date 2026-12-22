@@ -800,6 +800,31 @@ class MOOAuth {
 			$app_config['mo_oauth_idp_email_verified_value']       = $email_verify_value;
 			update_option( 'mo_oauth_login_settings_option', $app_config );
 
+			if ( current_user_can( 'manage_options' ) ) {
+				// Per-app "Allow login when the IdP does not send this claim".
+				// The free plugin has a single app, which is the one shown on this screen.
+				$app_list = get_option( 'mo_oauth_apps_list', array() );
+				if ( is_array( $app_list ) && ! empty( $app_list ) ) {
+					$app_name = key( $app_list );
+					if ( isset( $_POST['mo_oauth_trust_idp_email_without_claim'] ) && 'true' === sanitize_text_field( wp_unslash( $_POST['mo_oauth_trust_idp_email_without_claim'] ) ) ) {
+						if ( ! mooauth_app_trusts_email_without_claim( $app_list[ $app_name ] ) ) {
+							MOOAuth_Debug::mo_oauth_log( 'Security setting changed: "Allow login when the IdP does not send this claim" enabled for app ' . $app_name . '.' );
+						}
+						$app_list[ $app_name ]['trust_idp_email_without_claim'] = 'true';
+					} else {
+						unset( $app_list[ $app_name ]['trust_idp_email_without_claim'] );
+					}
+					update_option( 'mo_oauth_apps_list', $app_list );
+				}
+
+				// The admin has now reviewed this setting, so the upgrade notice is no longer needed.
+				$notices = get_option( 'mo_oauth_client_notice_messages' );
+				if ( is_array( $notices ) && isset( $notices['email_verified_claim_notice'] ) ) {
+					unset( $notices['email_verified_claim_notice'] );
+					update_option( 'mo_oauth_client_notice_messages', $notices );
+				}
+			}
+
 		} elseif ( isset( $_POST['option'] ) && sanitize_text_field( wp_unslash( $_POST['option'] ) ) === 'mo_oauth_woocommerce_login_settings' && isset( $_REQUEST['mo_oauth_woocommerce_login_form_field'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['mo_oauth_woocommerce_login_form_field'] ) ), 'mo_oauth_woocommerce_login_form' ) ) {
 			if ( current_user_can( 'manage_options' ) ) {
 				$app_list = get_option( 'mo_oauth_apps_list', array() );

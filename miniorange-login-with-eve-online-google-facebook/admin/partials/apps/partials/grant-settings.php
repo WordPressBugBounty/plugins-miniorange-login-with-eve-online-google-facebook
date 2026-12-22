@@ -17,6 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function mooauth_client_grant_type_settings() {
 	?>
 	</div>
+	<?php mooauth_client_email_verify_settings_ui(); ?>
 	<div class="mo_table_layout mo_oauth_contact_heading mo_oauth_outer_div mo_oauth_x_grantsettings_1" id="mo_grant_settings">
 		<div class="mo_oauth_customization_header"><div class="mo_oauth_attribute_map_heading mo_oauth_x_grantsettings_2"><b class="mo_oauth_position"><?php esc_html_e( 'JWT Validation & PKCE', 'miniorange-login-with-eve-online-google-facebook' ); ?></b> <small><div class="mo_oauth_tooltip mo_oauth_tooltip_float_right"><span class="mo_oauth_tooltiptext"  >ENTERPRISE</span><a href="<?php echo esc_url( MO_OAUTH_CLIENT_PRICING_PLAN ); ?>" target="_blank" rel="noopener noreferrer"><span class="mo_oauth_x_grantsettings_3"><img class="mo_oauth_premium-label" src="<?php echo esc_url( dirname( plugin_dir_url( __FILE__ ) ) ); ?>/images/mo_oauth_premium-label.png" alt="miniOrange Premium Plans Logo"></span></a></div></small></div>
 	<div class="mo_oauth_tooltip mo_oauth_tooltip_float_right"><span class="mo_tooltiptext"  >Know how this is useful</span><a class="mo_oauth_x_grantsettings_4" target="_blank" href="https://developers.miniorange.com/docs/oauth/wordpress/client/multiple-grant-support#configure-pkce-flow" rel="noopener noreferrer">

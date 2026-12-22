@@ -85,6 +85,31 @@ class MOOAuth_Debug {
 	}
 
 	/**
+	 * Sanitize untrusted request data before it is written to the debug log.
+	 *
+	 * The debug log is later read back and rendered in the admin setup wizard,
+	 * so raw visitor input must never reach it. Every key and value is passed
+	 * through sanitize_text_field(), which strips HTML tags and removes CR/LF,
+	 * preventing both markup injection and forged (newline-injected) log lines.
+	 *
+	 * @param mixed $data Untrusted data (e.g. $_REQUEST).
+	 * @return array|string Sanitized copy of the data.
+	 */
+	public static function sanitize_for_log( $data ) {
+		if ( is_array( $data ) || is_object( $data ) ) {
+			$clean = array();
+			foreach ( (array) $data as $key => $value ) {
+				$clean[ sanitize_text_field( (string) $key ) ] = self::sanitize_for_log( $value );
+			}
+			return $clean;
+		}
+		if ( is_scalar( $data ) ) {
+			return sanitize_text_field( wp_unslash( (string) $data ) );
+		}
+		return '';
+	}
+
+	/**
 	 * Handle Debug log.
 	 *
 	 * @param mixed $mo_message message to be logged.

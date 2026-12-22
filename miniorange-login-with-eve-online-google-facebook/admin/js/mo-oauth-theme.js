@@ -230,7 +230,7 @@ jQuery( function ( $ ) {
 	if ( $emailVerifiedCheckbox.length ) {
 		var toggleEmailVerifiedRows = function () {
 			var display = $emailVerifiedCheckbox.is( ':checked' ) ? 'table-row' : 'none';
-			$( '#email-verified-keys-row, #email-verified-values-row' ).css( 'display', display );
+			$( '#email-verified-keys-row, #email-verified-values-row, #email-verified-missing-claim-row' ).css( 'display', display );
 		};
 		toggleEmailVerifiedRows();
 		$emailVerifiedCheckbox.on( 'change', toggleEmailVerifiedRows );

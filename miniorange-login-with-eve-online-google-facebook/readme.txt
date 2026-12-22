@@ -4,7 +4,7 @@ Tags: SSO, OAuth 2.0, login, Single Sign-On, OpenID
 Requires at least: 5.9
 Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 7.1.6
+Stable tag: 7.1.7
 License: Expat
 License URI: https://plugins.miniorange.com/mit-license
 
@@ -470,6 +470,10 @@ Please email us for more information on this SSO solution at <a href="mailto:inf
 7. WordPress Dashboard Login / SSO |  WordPress OAuth
 
 == Changelog ==
+
+= 7.1.7 = 
+* Fix: Resolved an unauthenticated account takeover vulnerability resulting from an unverified IdP email.
+* Fix: Resolved a stored XSS vulnerability via the 'code' parameter in the debug log.
 
 = 7.1.6 = 
 * Added Account Matcher feature
@@ -1143,6 +1147,10 @@ Please email us for more information on this SSO solution at <a href="mailto:inf
 * First version with supported applications as EVE Online and Google.
 
 == Upgrade Notice ==
+
+= 7.1.7 = 
+* Fix: Resolved an unauthenticated account takeover vulnerability resulting from an unverified IdP email.
+* Fix: Resolved a stored XSS vulnerability via the 'code' parameter in the debug log.
 
 = 7.1.6 = 
 * Added Account Matcher feature

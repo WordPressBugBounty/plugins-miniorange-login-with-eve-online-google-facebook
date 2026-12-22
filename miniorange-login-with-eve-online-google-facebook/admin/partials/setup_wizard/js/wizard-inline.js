@@ -68,7 +68,7 @@ function mooauth_get_attr(attr_list){
 		if("object" == typeof data ){
 			mooauth_get_attr(data);
 		}else{
-			jQuery(".mo-oauth-test-attr-table").append("<tr><td class=mo_summary_col_wid>"+key+"</td><td>"+data+"</td></tr>");
+			jQuery(".mo-oauth-test-attr-table").append(jQuery("<tr>").append(jQuery("<td class=mo_summary_col_wid>").text(key), jQuery("<td>").text(data)));
 		}
 	})
 }
@@ -78,7 +78,7 @@ function mooauth_get_success_div(attr_list,username_attr){
 	jQuery(".mo-oauth-test-attr-table").find("tr:gt(0)").remove();
 	jQuery(".mo-oauth-test-prefered-attr").empty();
 	if(undefined != username_attr && "" != username_attr && null != username_attr){
-		jQuery(".mo-oauth-test-prefered-attr").append("<b>"+username_attr+"</b> has been mapped to username attribute.&nbsp;<a href='#' id='mo-submit_click_here'>Click here</a> to change it.");
+		jQuery(".mo-oauth-test-prefered-attr").append(jQuery("<b>").text(username_attr), " has been mapped to username attribute.&nbsp;<a href='#' id='mo-submit_click_here'>Click here</a> to change it.");
 	}
 	else{
 		jQuery(".mo-oauth-test-prefered-attr").append("<a id='mo-submit_click_here'>Click here</a> for attribute mapping configuration.");
@@ -110,9 +110,9 @@ function mooauth_get_test_log(logs){
 			}
 			if(-1 !== logs[i][0].indexOf(key) && 0 === display_log_arr[key]){
 				display_log_arr[key] = 1;
-				jQuery(".mo-oauth-result-test").append("<div class="+icon_class+"><label>"+key+"</label></div>");
+				jQuery(".mo-oauth-result-test").append(jQuery("<div>").addClass(icon_class).append(jQuery("<label>").text(key)));
 				if(undefined !== logs[i][1])
-					jQuery(".mo-oauth-result-test").append("<div class="+info_class+">"+logs[i][1]+"</div>");
+					jQuery(".mo-oauth-result-test").append(jQuery("<div>").addClass(info_class).text(logs[i][1]));
 				jQuery(".mo-oauth-result-test").append("<div class=mo-oauth-log></div>");
 				break;
 			}

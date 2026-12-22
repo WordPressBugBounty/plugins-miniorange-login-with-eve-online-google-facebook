@@ -27,3 +27,4 @@ delete_option( 'mo_oauth_client_show_mo_server_message' );
 delete_option( 'mo_existing_app_flow' );
 delete_option( 'mo_oauth_halloween_sale_notice_snoozed_until' );
 delete_option( 'mo_oauth_sale_notice_snoozed_until' );
+delete_option( 'mo_oauth_email_verify_missing_claim_migrated' );

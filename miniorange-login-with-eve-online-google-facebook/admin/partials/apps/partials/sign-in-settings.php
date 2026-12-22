@@ -15,10 +15,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Display Sign in Settings UI
  */
 function mooauth_client_sign_in_settings_ui() {
-	$mo_oauth_email_verify_config = get_option( 'mo_oauth_login_settings_option' );
-	$mo_oauth_email_verify_check  = $mo_oauth_email_verify_config['mo_oauth_email_verify_check'];
-	$mo_oauth_email_verify_key    = $mo_oauth_email_verify_config['mo_oauth_idp_email_verified_key'];
-	$mo_oauth_email_verify_value  = $mo_oauth_email_verify_config['mo_oauth_idp_email_verified_value'];
 	$appslist                     = get_option( 'mo_oauth_apps_list', array() );
 	$first_app                    = ! empty( $appslist ) ? reset( $appslist ) : null;
 	$first_app_name               = ! empty( $appslist ) ? (string) key( $appslist ) : '';
@@ -118,84 +114,6 @@ function mooauth_client_sign_in_settings_ui() {
 	</form>
 	<?php endif; ?>
 </div>
-
-<div  id="wid-shortcode" class="mo_table_layout mo_oauth_attribute_page_font mo_oauth_outer_div">
-	<form id="form-common" name="form-common" method="post" action="admin.php?page=mo_oauth_settings&tab=signinsettings">
-		<?php wp_nonce_field( 'mo_oauth_email_verified_form', 'mo_oauth_email_verified_form_field' ); ?>
-		<input type="hidden" name="option" value="mo_oauth_email_verified" />
-		<table class="mo_settings_table mo_oauth_client_mapping_table">
-			<tbody>
-			<tr class="mo_oauth_configure_table_rows">
-				<td>
-				<div>
-				<h3 class="mo_oauth_attribute_map_heading mo_oauth_x_signinsettings_3">
-				<?php esc_html_e( 'Advance Security Settings', 'miniorange-login-with-eve-online-google-facebook' ); ?></h3></div>
-				</td>
-			</tr>
-			<tr>
-			<td class="mo_oauth_x_signinsettings_4">
-			<span>
-				<?php esc_html_e( 'Allow login to Verified IDP Account', 'miniorange-login-with-eve-online-google-facebook' ); ?>
-			</span>
-			<br>
-			<span class="mo_oauth_checkbox-disclaimer">
-				<?php esc_html_e( '(  Allow login only to admin users who have the field below marked as verified. )', 'miniorange-login-with-eve-online-google-facebook' ); ?>
-			</span>
-			</td>
-			<td class="mo_oauth_contact_heading">
-			<input type="checkbox" name="mo_oauth_email_verify_check" class="mo_input_checkbox" id="email-verified-checkbox" value ="true" 
-				<?php
-				if ( isset( $mo_oauth_email_verify_check ) ) {
-					if ( 'true' === $mo_oauth_email_verify_check ) {
-						echo 'checked';
-					}
-				};
-				?>
-				/>
-			</td>
-		</tr>
-			</tbody></table>
-			<table class="mo_settings_table mo_oauth_configure_table mo_oauth_client_mapping_table"> <tbody>
-		<tr id="email-verified-keys-row" class="mo_oauth_x_signinsettings_5">
-		<td >
-			<label for="email-input1"><strong class="mo_strong"><?php esc_html_e( 'Key', 'miniorange-login-with-eve-online-google-facebook' ); ?> <span class="mo_oauth_x_demo_3">*</span>: </strong></label>
-			</td> <td>
-			<input 
-	class="mo_oauth_input mo_oauth_x_signinsettings_6"
-	name="mo_oauth_idp_email_verified_key"
-	type="text"
-	placeholder="Enter the attribute Key to be verified"
-	value="<?php echo isset( $mo_oauth_email_verify_key ) ? esc_attr( $mo_oauth_email_verify_key ) : ''; ?>" 
-/>
-
-			</td>
-		</tr>
-		<tr id="email-verified-values-row" class="mo_oauth_x_signinsettings_5">
-		<td>
-			<label for="email-input2"><strong class="mo_strong"><?php esc_html_e( 'Value', 'miniorange-login-with-eve-online-google-facebook' ); ?> <span class="mo_oauth_x_demo_3">*</span>: </strong></label> </td> <td>
-			<input 
-	name="mo_oauth_idp_email_verified_value"
-	class="mo_oauth_input mo_oauth_x_signinsettings_6"
-	type="text"
-	placeholder="Enter the attribute Value to be verified"
-	value="<?php echo isset( $mo_oauth_email_verify_value ) ? esc_attr( $mo_oauth_email_verify_value ) : ''; ?>" 
-/>
-
-		</td>
-		</tr>
-		</tbody>
-	</table>
-	<table class="mo_settings_table">
-		<tr>
-			<td>
-				<input type="submit" class="button button-primary button-large" value="<?php esc_html_e( 'Save Settings', 'miniorange-login-with-eve-online-google-facebook' ); ?>">
-			</td>
-			<td>&nbsp;</td>
-		</tr>
-	</table>
-	</form>
-</div>
-
 
 <div id="advanced_settings_sso" class="mo_table_layout mo_oauth_outer_div">
 	<form id="signing_setting_form" name="f" method="post" action="">
@@ -395,5 +313,111 @@ function mooauth_client_sign_in_settings_ui() {
 </div>
 	</div>
 	</div>
+	<?php
+}
+
+/**
+ * Display the "Advance Security Settings" box (email-verified check).
+ * Shown on the Configure OAuth tab, above "JWT Validation & PKCE".
+ */
+function mooauth_client_email_verify_settings_ui() {
+	$mo_oauth_email_verify_config = get_option( 'mo_oauth_login_settings_option' );
+	$mo_oauth_email_verify_config = is_array( $mo_oauth_email_verify_config ) ? $mo_oauth_email_verify_config : array();
+	$mo_oauth_email_verify_check  = isset( $mo_oauth_email_verify_config['mo_oauth_email_verify_check'] ) ? $mo_oauth_email_verify_config['mo_oauth_email_verify_check'] : '';
+	$mo_oauth_email_verify_key    = isset( $mo_oauth_email_verify_config['mo_oauth_idp_email_verified_key'] ) ? $mo_oauth_email_verify_config['mo_oauth_idp_email_verified_key'] : '';
+	$mo_oauth_email_verify_value  = isset( $mo_oauth_email_verify_config['mo_oauth_idp_email_verified_value'] ) ? $mo_oauth_email_verify_config['mo_oauth_idp_email_verified_value'] : '';
+	// The free plugin has a single app; the "missing claim" option is stored on it.
+	$appslist                     = get_option( 'mo_oauth_apps_list', array() );
+	$first_app                    = is_array( $appslist ) && ! empty( $appslist ) ? reset( $appslist ) : null;
+	$mo_oauth_trust_missing_claim = mooauth_app_trusts_email_without_claim( $first_app );
+	?>
+<div id="mo_oauth_advance_security_settings" class="mo_table_layout mo_oauth_attribute_page_font mo_oauth_outer_div">
+	<form id="mo_oauth_email_verified_settings_form" name="mo_oauth_email_verified_settings_form" method="post" action="">
+		<?php wp_nonce_field( 'mo_oauth_email_verified_form', 'mo_oauth_email_verified_form_field' ); ?>
+		<input type="hidden" name="option" value="mo_oauth_email_verified" />
+		<table class="mo_settings_table mo_oauth_client_mapping_table">
+			<tbody>
+			<tr class="mo_oauth_configure_table_rows">
+				<td>
+				<div>
+				<h3 class="mo_oauth_attribute_map_heading mo_oauth_x_signinsettings_3">
+				<?php esc_html_e( 'Advance Security Settings', 'miniorange-login-with-eve-online-google-facebook' ); ?></h3></div>
+				</td>
+			</tr>
+			<tr>
+			<td class="mo_oauth_x_signinsettings_4">
+			<span>
+				<?php esc_html_e( 'Allow login to Verified IDP Account', 'miniorange-login-with-eve-online-google-facebook' ); ?>
+			</span>
+			<br>
+			<span class="mo_oauth_checkbox-disclaimer">
+				<?php esc_html_e( '(  Allow SSO login to existing WordPress accounts only when the IdP marks the field below as verified. )', 'miniorange-login-with-eve-online-google-facebook' ); ?>
+			</span>
+			</td>
+			<td class="mo_oauth_contact_heading">
+			<input type="checkbox" name="mo_oauth_email_verify_check" class="mo_input_checkbox" id="email-verified-checkbox" value ="true" 
+				<?php
+				if ( isset( $mo_oauth_email_verify_check ) ) {
+					if ( 'true' === $mo_oauth_email_verify_check ) {
+						echo 'checked';
+					}
+				};
+				?>
+				/>
+			</td>
+		</tr>
+			</tbody></table>
+			<table class="mo_settings_table mo_oauth_configure_table mo_oauth_client_mapping_table"> <tbody>
+		<tr id="email-verified-keys-row" class="mo_oauth_x_signinsettings_5">
+		<td >
+			<label for="email-input1"><strong class="mo_strong"><?php esc_html_e( 'Key', 'miniorange-login-with-eve-online-google-facebook' ); ?> <span class="mo_oauth_x_demo_3">*</span>: </strong></label>
+			</td> <td>
+			<input 
+	class="mo_oauth_input mo_oauth_x_signinsettings_6"
+	name="mo_oauth_idp_email_verified_key"
+	type="text"
+	placeholder="Enter the attribute Key to be verified"
+	value="<?php echo isset( $mo_oauth_email_verify_key ) ? esc_attr( $mo_oauth_email_verify_key ) : ''; ?>" 
+/>
+
+			</td>
+		</tr>
+		<tr id="email-verified-values-row" class="mo_oauth_x_signinsettings_5">
+		<td>
+			<label for="email-input2"><strong class="mo_strong"><?php esc_html_e( 'Value', 'miniorange-login-with-eve-online-google-facebook' ); ?> <span class="mo_oauth_x_demo_3">*</span>: </strong></label> </td> <td>
+			<input 
+	name="mo_oauth_idp_email_verified_value"
+	class="mo_oauth_input mo_oauth_x_signinsettings_6"
+	type="text"
+	placeholder="Enter the attribute Value to be verified"
+	value="<?php echo isset( $mo_oauth_email_verify_value ) ? esc_attr( $mo_oauth_email_verify_value ) : ''; ?>"
+/>
+
+		</td>
+		</tr>
+		<tr id="email-verified-missing-claim-row" class="mo_oauth_x_signinsettings_5">
+		<td>
+			<label for="mo_oauth_trust_idp_email_without_claim"><strong class="mo_strong"><?php esc_html_e( 'Allow login when the IdP does not send this claim', 'miniorange-login-with-eve-online-google-facebook' ); ?>:</strong></label>
+			<br>
+			<span class="mo_oauth_checkbox-disclaimer">
+				<?php esc_html_e( '( Not recommended. Enable only if your IdP never sends an email-verified claim AND users cannot choose an arbitrary email there, e.g. a single-tenant company directory. Otherwise anyone who can register that email at the IdP can log in to the matching WordPress account. )', 'miniorange-login-with-eve-online-google-facebook' ); ?>
+			</span>
+		</td>
+		<td>
+			<input type="checkbox" name="mo_oauth_trust_idp_email_without_claim" id="mo_oauth_trust_idp_email_without_claim" class="mo_input_checkbox" value="true" <?php checked( $mo_oauth_trust_missing_claim ); ?> <?php disabled( empty( $first_app ) ); ?> />
+		</td>
+		</tr>
+		</tbody>
+	</table>
+	<table class="mo_settings_table">
+		<tr>
+			<td>
+				<input type="submit" class="button button-primary button-large" value="<?php esc_html_e( 'Save Settings', 'miniorange-login-with-eve-online-google-facebook' ); ?>">
+			</td>
+			<td>&nbsp;</td>
+		</tr>
+	</table>
+	</form>
+</div>
 	<?php
 }

@@ -63,6 +63,112 @@ function mooauth_normalize_boolean_claim( $claim ) {
 }
 
 /**
+ * Resolve the claim name the "email verified" check reads for an app.
+ *
+ * Discord reports email verification as "verified". It is only swapped in while the
+ * admin is still on the default key, so a custom key the admin configured is never
+ * overridden.
+ *
+ * @param array|false $config     The mo_oauth_login_settings_option value.
+ * @param array|false $currentapp Configured app the login came through.
+ * @return array { 0: string claim key, 1: bool true when the key is a provider-specific mapping (Discord) }
+ */
+function mooauth_get_email_verified_claim_key( $config, $currentapp ) {
+	$key = is_array( $config ) && isset( $config['mo_oauth_idp_email_verified_key'] ) && '' !== $config['mo_oauth_idp_email_verified_key']
+		? $config['mo_oauth_idp_email_verified_key'] : 'email_verified';
+
+	$app_id = is_array( $currentapp ) && isset( $currentapp['appId'] ) ? $currentapp['appId'] : '';
+	if ( 'discord' === $app_id && 'email_verified' === $key ) {
+		return array( 'verified', true );
+	}
+	return array( $key, false );
+}
+
+/**
+ * Whether the admin has allowed an app's IdP to log in to existing accounts when it
+ * does not send the email-verified claim ("Allow login when the IdP does not send
+ * this claim").
+ *
+ * @param array|false|null $currentapp Configured app the login came through.
+ * @return bool
+ */
+function mooauth_app_trusts_email_without_claim( $currentapp ) {
+	return is_array( $currentapp ) && isset( $currentapp['trust_idp_email_without_claim'] ) && 'true' === $currentapp['trust_idp_email_without_claim'];
+}
+
+/**
+ * One-time upgrade step for the fail-closed "email verified" check.
+ *
+ * Up to 7.1.7, when the IdP response did not contain the configured email-verified
+ * claim at all, the check was silently skipped for every IdP except Discord. It now
+ * fails closed unless "Allow login when the IdP does not send this claim" is enabled
+ * for the app. So that existing sites whose IdP never sends the claim (e.g. Azure AD,
+ * ADFS) do not lose SSO on update, that option is enabled for their app - this keeps
+ * exactly the previous behaviour - and the admin is told to review it. Apps whose IdP
+ * sends the claim are left strict. New installs and apps added later are strict.
+ *
+ * @return void
+ */
+function mooauth_migrate_email_verified_claim() {
+	if ( get_option( 'mo_oauth_email_verify_missing_claim_migrated' ) ) {
+		return;
+	}
+
+	$appslist = get_option( 'mo_oauth_apps_list' );
+	if ( is_array( $appslist ) && ! empty( $appslist ) ) {
+		$config = get_option( 'mo_oauth_login_settings_option' );
+
+		// Sites updating from a release older than the email-verified setting get it
+		// switched on by MOOAuth_Widget::mo_oauth_add_email_verification_option() later
+		// in this request. Apply that same default here first so it is evaluated below.
+		if ( false === get_option( 'mo_oauth_email_verification_option_initialized' ) ) {
+			$config = array(
+				'mo_oauth_email_verify_check'       => 'true',
+				'mo_oauth_idp_email_verified_key'   => 'email_verified',
+				'mo_oauth_idp_email_verified_value' => '1',
+			);
+			update_option( 'mo_oauth_login_settings_option', $config );
+			update_option( 'mo_oauth_email_verification_option_initialized', true );
+		}
+
+		// Last attribute response received from the IdP (saved on every Test Configuration and SSO login).
+		$last_response = get_option( 'mo_oauth_attr_name_list' );
+		$missing_key   = '';
+
+		foreach ( $appslist as $name => $app ) {
+			if ( ! is_array( $app ) ) {
+				continue;
+			}
+			list( $key, $claim_is_std ) = mooauth_get_email_verified_claim_key( $config, $app );
+			if ( $claim_is_std ) {
+				continue; // Discord already failed closed before this release.
+			}
+			if ( is_array( $last_response ) && isset( $last_response[ $key ] ) ) {
+				continue; // The IdP sends the claim, so enforcing it changes nothing for this site.
+			}
+			$appslist[ $name ]['trust_idp_email_without_claim'] = 'true';
+			$missing_key                                         = $key;
+		}
+
+		if ( '' !== $missing_key ) {
+			update_option( 'mo_oauth_apps_list', $appslist );
+			MOOAuth_Debug::mo_oauth_log( 'Upgrade: "Allow login when the IdP does not send this claim" enabled because the IdP response does not contain the "' . $missing_key . '" field.' );
+
+			if ( is_array( $config ) && ! empty( $config['mo_oauth_email_verify_check'] ) ) {
+				$notices = get_option( 'mo_oauth_client_notice_messages' );
+				if ( ! is_array( $notices ) ) {
+					$notices = array();
+				}
+				$notices['email_verified_claim_notice'] = 'Security notice: your OAuth provider does not send the "' . $missing_key . '" field, so "Allow login when the IdP does not send this claim" has been enabled to keep your SSO working exactly as before. If anyone can sign up at this provider with an email address they do not own, disable it under Configure OAuth > Advance Security Settings, or set the correct field name there.';
+				update_option( 'mo_oauth_client_notice_messages', $notices );
+			}
+		}
+	}
+
+	update_option( 'mo_oauth_email_verify_missing_claim_migrated', true );
+}
+
+/**
  * Enforce the "email verified" setting against the IdP response.
  *
  * @param array $resource_owner IdP user details.
@@ -75,30 +181,27 @@ function mooauth_verify_idp_email( $resource_owner, $currentapp ) {
 		return;
 	}
 
-	$key   = isset( $config['mo_oauth_idp_email_verified_key'] ) && '' !== $config['mo_oauth_idp_email_verified_key']
-		? $config['mo_oauth_idp_email_verified_key'] : 'email_verified';
+	// Existing sites were already migrated by mooauth_migrate_email_verified_claim(),
+	// which runs on init priority 1, before the SSO callback (init priority 10).
 	$value = isset( $config['mo_oauth_idp_email_verified_value'] ) && '' !== $config['mo_oauth_idp_email_verified_value']
 		? $config['mo_oauth_idp_email_verified_value'] : '1';
 
-	$app_id       = isset( $currentapp['appId'] ) ? $currentapp['appId'] : '';
-	$claim_is_std = false;
-
-	// Discord reports email verification as "verified". Only swap it in while the admin
-	// is still on the default key, so a custom key the admin configured is never overridden.
-	if ( 'discord' === $app_id && 'email_verified' === $key ) {
-		$key          = 'verified';
-		$claim_is_std = true;
-	}
+	list( $key, $claim_is_std ) = mooauth_get_email_verified_claim_key( $config, $currentapp );
 
 	if ( ! is_array( $resource_owner ) || ! isset( $resource_owner[ $key ] ) ) {
 		if ( $claim_is_std ) {
 			MOOAuth_Debug::mo_oauth_log( 'Error: wpoauth:003 - Email verification claim "' . $key . '" missing from IdP response.' );
 			wp_die( esc_html__( 'Error: wpoauth:003 - Unable to verify this email with the provider. Please log in using your WordPress username and password.', 'miniorange-login-with-eve-online-google-facebook' ) );
 		}
-		// Many IdPs (e.g. Azure AD / Entra ID, ADFS) do not send an email-verified claim at
-		// all, including over OIDC, so a missing claim is logged and allowed as before.
-		MOOAuth_Debug::mo_oauth_log( 'Email verification claim "' . $key . '" not present in IdP response; skipping verification check.' );
-		return;
+		// Some IdPs (e.g. Azure AD / Entra ID, ADFS) never send an email-verified claim.
+		// Without it the asserted email is unproven, so it is only accepted when the admin
+		// has enabled "Allow login when the IdP does not send this claim" for this app;
+		// otherwise the login fails closed.
+		if ( mooauth_app_trusts_email_without_claim( $currentapp ) ) {
+			MOOAuth_Debug::mo_oauth_log( 'Email verification claim "' . $key . '" not present in IdP response; allowed because "Allow login when the IdP does not send this claim" is enabled for this app.' );
+			return;
+		}
+		mooauth_deny_sso_login( 'Error: wpoauth:003 - Email verification claim "' . $key . '" missing from IdP response. If this IdP sends verification under another name, set it under Configure OAuth > Advance Security Settings; if it never sends one, you can enable "Allow login when the IdP does not send this claim" there.' );
 	}
 
 	$claim_value = mooauth_normalize_boolean_claim( $resource_owner[ $key ] );
@@ -912,7 +1015,7 @@ function mooauth_login_validate() {
 			session_start();
 		}
 		MOOAuth_Debug::mo_oauth_log( 'OAuth plugin catched the flow, $_REQUEST array=>' );
-		MOOAuth_Debug::mo_oauth_log( $_REQUEST ); //phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Ignoring nonce verification because we are fetching data from URL.
+		MOOAuth_Debug::mo_oauth_log( MOOAuth_Debug::sanitize_for_log( $_REQUEST ) ); //phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Ignoring nonce verification because we are fetching data from URL; input is sanitized recursively by sanitize_for_log().
 
 		// checking addiional condition for steam application.
 		if ( isset( $_REQUEST['code'] ) || isset( $_REQUEST['openid_ns'] ) ) {  //phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Ignoring nonce verification because we are fetching data from URL and not on form submission.
@@ -1432,6 +1535,8 @@ function mooauth_gen_rand_str( $length = 10 ) {
 }
 
 	add_action( 'widgets_init', 'mooauth_register_widget' );
+	// Priority 1: existing apps must be migrated before the SSO callback (priority 10) runs.
+	add_action( 'init', 'mooauth_migrate_email_verified_claim', 1 );
 	add_action( 'init', 'mooauth_login_validate' );
 
 /**
